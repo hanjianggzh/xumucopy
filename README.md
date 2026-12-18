@@ -1,93 +1,83 @@
-# xumucopy
+# xumucopy (v2.0)
 
-> **Universal End-to-End AI Short-Drama & Viral E-Commerce Video Replication Skill**
-> 通用型连续性爆款短剧 / 情绪带货短视频 AI 全流程复刻技能（不限画布与模型）
+> **Zero-Guesswork End-to-End AI Short-Drama & Viral E-Commerce Video Factory Skill**
+> 爆款短剧 / 中文情感带货剧情片 **零盲区工业化复刻工作流**（Flow MCP 四视图 + MuseCanvas `v0.24.1` SD2.5 `18–30s` + 中文人味 + 6 维逐帧听音质检 + 5 秒手术刀补镜）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Format-Agent%20SKILL.md-blue.svg)](./skills/xumucopy/SKILL.md)
 
-`xumucopy` 是一套沉淀自真实从零到成片实战的 **Agent Skill**，兼容 **Antigravity、Claude Code、Codex、Cursor** 等支持开放 `SKILL.md` 标准的 AI 编程与多模态代理，且**完全不绑定特定画布或视频模型**（适配任意节点式 AI 画布、网页视频工作台或本地管线）。
+`xumucopy` v2.0 沉淀自真实 2 分钟级（5 幕 `135s`）爆款带货短剧从零到成片实战，兼容 **Antigravity、Claude Code、Codex、Cursor** 等所有支持开放 `SKILL.md` 标准的 AI 代理。
 
----
-
-## 核心特性（六大实战铁律）
-
-1. **严禁任何旁白 / 画外音（Zero Voiceover）**：全片（含结尾转化/种草 CTA）一律通过**画内真实出镜角色面对面自然对白**完成，绝不出现旁白或画外独白。
-2. **景别倒金字塔（Wide / Medium First）**：全片 **≥65–70%** 采用远/全/中景（`Z7 / Z6 / Z5`），通过专属场景起幅图与链式续拍“景别呼吸法”，彻底根治 AI 视频“大头贴近景症”。
-3. **180° 真人视线逻辑（Strict Real-World Eyelines）**：严格锁定角色左右站位与互视轴线，说话看人、干活看道具，绝不诡异盯镜头或看空气。
-4. **单人口型严格隔离（Anti Double-Lip-Sync）**：同框双人戏精准划分秒数归属与听者闭唇约束，彻底杜绝“两人同时动嘴”穿帮。
-5. **尾帧链式续拍（Last-Frame Continuity Chaining）**：同一连续场景严格遵守 `上一镜尾帧 → 下一镜 0.0s 首帧` 续拍（支持原生「截取尾帧」的画布原地无弹窗续拍；其余平台用 FFmpeg 自动抽尾帧兜底），跨物理地点/时间才换新起幅图。
-6. **零串音精剪 + 末尾全片盲测（Zero-Overlap Mastering & End Review）**：原生 CFR 帧率统一、早开口跨场景切点采用淡出/淡入零重叠呼吸转场、动态人声压低配乐与 `-16 LUFS` 响度标准；全流程结束后统一执行 **全片 0.5fps 视觉 + 100% 真耳音频八维盲测闭环**。
-
----
-
-## 六阶段完整流程
+为了让**任何 AI 不靠额外思考或试错即可 1:1 复刻整套产线**，本仓库采用 **「主总控 + 4 份细节手册 + 4 个可执行脚本」** 三层零歧义架构：
 
 ```text
-Stage 1: 对标拉片与需求锁定（1fps拆解 + 商品真源图 + 锁定目标画布/模型/语言）
-   ↓
-Stage 2: 核心参考资产定妆（原创防查重人脸 + 零错字商品包装 + 固定主场景空镜）
-   ↓
-Stage 3: 纯画内对白无旁白剧本 + 宽/中景场景起幅图（10s 字数预算 + Z7/Z6/Z5 构图）
-   ↓
-Stage 4: 分轮并发起幅 + 尾帧链式续拍（同场景连续续拍 + 景别呼吸法）
-   ↓
-Stage 5: FFmpeg 专业剪辑与母版封装（原生 CFR + 零人声重叠转场 + -16 LUFS）
-   ↓
-Stage 6: 全流程结束后的总审阅与返工闭环（全片 0.5fps 视觉 + 全片真耳音频 + 八维红线清单）
+skills/xumucopy/
+├── SKILL.md                                   # 主总控：7大硬红线 + 6阶段SOP + 门禁停止条件
+├── references/
+│   ├── 01_flow_mcp_4view_playbook.md          # Flow MCP 安装/2-4s连跑 + 标准四视图(左42%大头+右58%正侧背) & 无人空景模板
+│   ├── 02_musecanvas_v024_ops.md              # MuseCanvas v0.24.1 画布实操：480p防超时、单包防弹窗、@芯片绑定、尾帧续接vs硬切决策树
+│   ├── 03_sd25_30s_prompt_and_human_cn.md     # SD2.5 18-30s 容量、75/25防双嘴穿台、中文去播音腔拉满人味5铁律
+│   └── 04_audit_and_splice_runbook.md         # 6维逐帧+亲耳听音盲测、一票否决红线、5秒手术刀补镜无损替换术
+└── scripts/
+    ├── teardown_benchmark.py                  # Stage 1：对标视频一键毫秒级拆解(1fps总览 + 镜头矩阵 + 分段MP3)
+    ├── flow_batch_gen.py                      # Stage 2：Flow MCP (Nano Banana 3 · 0积分 · 2-4s连跑) 批量生图
+    ├── build_muse_zip.py                      # Stage 3：多幕合集ZIP生成器(自动1600px压图 + @node芯片自动连线)
+    └── audit_and_splice.py                    # Stage 5/6：2fps/4fps质检 + MP3抽音 + I帧切点探测 + 原生24fps无损替换直拼
 ```
 
-完整规范、景别速查表、10 秒台词预算表、提示词骨架与 7 大踩坑返工阶梯请见：[skills/xumucopy/SKILL.md](./skills/xumucopy/SKILL.md)。
+---
+
+## 核心七大实战铁律
+
+1. **生图与视频通道严格分离**：全部母版资产走 **`GTAI-1/flow-mcp`（Nano Banana 3 · 0 积分 · 2K）**，绝不消耗 Muse 视频额度；生图失败必须硬停汇报，严禁私自用旧图顶替。
+2. **人物一步直出「标准四视图」**：`16:9` 横版无缝浅灰棚拍底（左 42% 超清正面大头特写 + 右 58% 全身正面/90°侧面/180°背面），锁死脸部微细节与 360° 穿搭。
+3. **画布单包合集 + `480p` 防超时 + 顺序出片**：多幕合并成单个 `.zip` 一次导入（全片最多 1 次上传确认），重抽与补拍全部在原画布原地复用（0 额外弹窗）；UI 锁 `480p · 9:16`。
+4. **SD2.5 `18–30s` 架构 + `75/25` 防双嘴穿台 + 中文人味五铁律**：严禁 50/50 正脸双人对话；去播音腔/广告朗诵腔，改用真实北方市井碎口语与呼白气/轻叹/喘息副语言；结尾 2 秒禁双省略号 `……` 防吞音乱码。
+5. **严禁任何旁白（Zero Voiceover）**：含结尾挂车 CTA 在内，100% 由画内可见角色自然对口型说出。
+6. **6 维度逐帧 + 亲耳听音质检 & 5 秒手术刀补镜法**：每条片必须导出 `2fps/4fps` 拼图并亲耳通听 `.mp3`；仅衔接处 3–5 秒穿帮时用 `find-cut` 锁帧级 I-frame 切点 + 原画布补拍 `5s` 桥接镜无损替换。
+7. **原生 `1.0x` 原帧率直拼先行**：首版永远交付 100% 原生 `1.0x · 24fps` 直拼版（严禁 `24→30` 插帧卡顿与 Python 正弦波 BGM），待用户验收后再按需精剪/调色/加字幕。
 
 ---
 
 ## 快速安装（Installation）
 
-### 方式 1：命令行一键安装（支持支持 `skills` CLI 的客户端）
+### 方式 1：命令行一键安装（`skills` CLI）
 ```bash
 npx skills add hanjianggzh/xumucopy
 ```
 
-### 方式 2：手动拷贝到对应 AI 工具的 Skills 目录
-
-先克隆仓库：
+### 方式 2：手动克隆安装
 ```bash
 git clone https://github.com/hanjianggzh/xumucopy.git
-```
 
-然后按你使用的工具复制到对应目录：
-- **Antigravity（全局）**：
-  ```bash
-  cp -r xumucopy/skills/xumucopy ~/.gemini/config/skills/
-  ```
-- **Claude Code（全局）**：
-  ```bash
-  cp -r xumucopy/skills/xumucopy ~/.claude/skills/
-  ```
-- **Codex（全局）**：
-  ```bash
-  cp -r xumucopy/skills/xumucopy ~/.codex/skills/
-  ```
-- **Cursor / 项目级通用**：
-  ```bash
-  mkdir -p .agents/skills && cp -r xumucopy/skills/xumucopy .agents/skills/
-  ```
+# Antigravity（全局）
+cp -r xumucopy/skills/xumucopy ~/.gemini/config/skills/
+
+# Claude Code（全局）
+cp -r xumucopy/skills/xumucopy ~/.claude/skills/
+
+# Codex（全局）
+cp -r xumucopy/skills/xumucopy ~/.codex/skills/
+
+# 跨客户端通用（.agents）
+mkdir -p ~/.agents/skills && cp -r xumucopy/skills/xumucopy ~/.agents/skills/
+```
 
 ---
 
 ## 使用方式（Usage）
 
-安装完成后，在对话中直接提供对标视频并指定你想用的画布/平台即可触发，例如：
+安装完成后，在任意支持 `SKILL.md` 的 AI 助手里直接说：
 
-> 「用 `xumucopy` 工作流，帮我在 **[你指定的画布/平台名]** 里复刻这个爆款带货短剧：人物全部原创防查重、使用纯英文原生配音、不要字幕、不要旁白，最后剪出完整成片并做全片盲测。」
+> 「调用 `xumucopy`，按全套四视图 + MuseCanvas 18–30s 流程复刻这个爆款带货视频，产品换成手工锻打老式铁菜刀，先出母版资产验收，再连拍全片并完成逐帧听音质检。」
 
 ---
 
 ## 环境依赖（Prerequisites）
 
-- **任意你指定的 AI 生图与视频生成画布/平台**（支持参考图/首帧生视频及原生音频效果最佳）
-- **FFmpeg / FFprobe**（用于 1fps 拆解、尾帧提取、CFR 规范化、无串音精剪与响度封装）
-- **Python 3**（可选：`numpy`、`soundfile`，用于语音毫秒边界探测与三幕动态压低配乐混音）
+- **Google Flow + [`GTAI-1/flow-mcp`](https://github.com/GTAI-1/flow-mcp)**（Node.js `>=22` + Google Chrome，0 积分生图）
+- **MuseCanvas `v0.24.1+`**（支持原生 `4–30s`、`全能参考模式` 与 `尾帧续接`）
+- **FFmpeg / FFprobe** 与 **Python 3**（标准库即可，零额外 pip 依赖）
 
 ---
 
